@@ -405,6 +405,50 @@ onCollide("player", "enemy", () {
 
 - Inside the callback:  The player's color changes to yellow and the enemy is destroyed.
 
+**What I Made**
+
+``` js
+    kaboom();
+
+    // Create a blue box (player)
+    const box1 = add([
+      rect(50, 50),
+      pos(100, 100),
+      color(0, 0, 255),
+      area(),  // Enable collision detection
+      "box1"   // Tag it for identification
+    ]);
+
+    // Create a red box (enemy)
+    const box2 = add([
+      rect(50, 50),
+      pos(300, 100),
+      color(255, 0, 0),
+      area(),  // Enable collision detection
+      "box2"   // Tag it for identification
+    ]);
+
+    // Player movement: Arrow keys
+    onKeyDown("right", ()  box1.move(120, 0));   // Move right
+    onKeyDown("left", ()  box1.move(-120, 0));   // Move left
+    onKeyDown("up", ()  box1.move(0, -120));     // Move up
+    onKeyDown("down", () => box1.move(0, 120));    // Move down
+
+    // Detect collision between the blue box (box1) and the red box (box2)
+    onCollide("box1", "box2", () => {
+      destroy(box2); // Destroy the red box (box2) when the blue box (box1) touches it
+    });
+```
+
+**Summary**
+- Blue Box (box1): I can move it around the screen using the arrow keys.
+
+- Red Box (box2): This box sits at a fixed position, and when the blue box touches it, the red box disappears.
+
+- Collision Detection: The red box gets destroyed as soon as the blue box collides with it.
+
+- This creates a simple game mechanic where the player (blue box) moves around and destroys the enemy (red box) by touching it.
+
 
 
 <!-- 
