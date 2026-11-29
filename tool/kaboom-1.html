@@ -1,0 +1,73 @@
+``` js
+// Initialize Kaboom engine
+    kaboom();
+
+    // Constants
+    const PLAYER_SPEED = 200; // Player speed in pixels per second
+    const ENEMY_SPEED = 100; // Enemy speed (fall speed)
+    const SPAWN_INTERVAL = 2; // Enemy spawn interval in seconds
+
+    let isGameOver = false; // Flag to track if the game is over
+
+    // Create the player (blue box) - stationary, no movement logic
+    const player = add([
+      rect(50, 50),           // 50x50px blue box
+      pos(100, 100),          // Start position
+      color(0, 0, 255),       // Blue color
+      area(),                 // Enable collision detection
+      "player",               // Tag the player for collision detection
+    ]);
+
+    // Spawn enemies (falling red boxes)
+    function spawnEnemy() {
+      if (isGameOver) return; // Don't spawn enemies if game is over
+
+      const enemy = add([
+        rect(50, 50),           // 50x50px red box
+        pos(rand(0, width()), -50), // Start from a random position at the top
+        color(255, 0, 0),       // Red color
+        area(),                 // Enable collision detection
+        "enemy",                // Tag for collision detection
+      ]);
+
+      // Move the enemy downwards
+      enemy.onUpdate(() => {
+        enemy.move(0, ENEMY_SPEED);  // Move down at a constant speed
+        if (enemy.pos.y > height()) {
+          destroy(enemy);  // Destroy the enemy if it goes off the screen
+        }
+      });
+
+      // Collision detection with player
+      onCollide("player", "enemy", () => {
+        if (!isGameOver) { // Only trigger game over once
+          isGameOver = true; // Set game over flag
+          destroy(enemy);    // Destroy the enemy on collision
+          showGameOver();    // Trigger game over when player collides with enemy
+        }
+      });
+    }
+
+    // Show the "Game Over" label
+    function showGameOver() {
+      // Add a background rectangle (optional, not conflicting with text)
+      add([
+        rect(width(), height()),      // Full screen rectangle
+        pos(0, 0),                    // Position at the top-left corner
+        color(0, 0, 0),               // Black background
+        opacity(0.5),                 // Make the background slightly transparent
+      ]);
+
+      // Add text on top of the background
+      add([
+        text("Game Over", { size: 48 }), // Game Over text
+        pos(center()),                   // Center it on the screen
+        color(255, 0, 0),                // Red color for the text
+      ]);
+    }
+
+    // Start spawning enemies at a fixed interval
+    loop(SPAWN_INTERVAL, () => {
+      spawnEnemy(); // Spawn a new enemy every 2 seconds, only if the game is not over
+    });
+ ```
