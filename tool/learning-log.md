@@ -543,6 +543,94 @@ onClick("bomb", () => {
 This is an efficient way to remove all bombs at once, rather than manually destroying each one. It’s especially useful if there are many objects with the same tag (e.g., enemies, bullets, etc.).
 
 
+`uvquad(w, h)` → UVQuadComp
+
+**What it does:** Basically, this is like drawing a full-screen rectangle and then adding some cool visual effects (shaders) to it. Think of it like a canvas for your effects.
+
+**What you can do:**
+
+- Make the screen have a crazy effect, like a spiral or wavy distortion.
+-Use it to add effects to a quad or background.
+
+Example: Fullscreen Spiral Effect
+
+``` js
+add([
+    uvquad(width(), height()),  // Make the quad the same size as the screen
+    shader("spiral"),  // Apply the spiral effect to the quad
+])
+
+```
+What happens here:
+- You’ve got a quad that fills the screen.
+- It looks like a spiral is spinning in the background!
+
+`area()` → AreaComp
+
+**What it does:** This adds collisions to your objects, so you can detect when something hits something else. It’s like a force field around your object that says, “Hey, I’m here, and I’m ready to interact!”
+
+**What you can do:**
+
+- Make the player bounce off walls.
+- Detect when a player hits an enemy or an object, and then do something about it.
+
+Example 1: Player Dies When Hitting a Tree
+``` js
+const player = add([
+    sprite("bean"),
+    area(),  // Make the bean able to collide with other stuff
+])
+
+player.onCollide("tree", () => {
+    destroy(player)  // Destroy player when it touches a tree
+    go("lose")  // Show "lose" scene after death
+})
+```
+
+What happens here:
+- The player (bean) dies when it touches a tree.
+- After that, it switches to a "lose" screen.
+
+Example 2: Increase Score on Collision
+``` js
+player.onUpdate(() => {
+    if (player.isColliding(enemy)) {
+        score += 1  // Add to score if player touches an enemy
+    }
+})
+```
+**What happens here:**  Every time the player hits an enemy, the score goes up.
+
+`area(options)` → AreaComp
+
+**What it does:** This is like the previous one, but now you can customize how the collision area looks. You can make it bigger, smaller, or even change its shape!
+
+**What you can do:**
+
+- Make the player’s hitbox smaller than their sprite (so it’s more forgiving when they’re close to walls).
+- Use a triangle or other weird shapes for collisions instead of just a box.
+
+Example 1: Smaller Collision Area
+``` js
+add([
+    sprite("flower"),
+    area({ scale: 0.6 }),  // Make the collision area smaller (60% of the sprite)
+    anchor("center"),  // Anchor the sprite from its center
+])
+```
+
+**What happens here:** The flower’s collision area is smaller than the sprite. It’s like the sprite has a smaller hitbox.
+
+Example 2: Custom Polygon Collision
+``` js
+add([
+    sprite("bean"),
+    area({ shape: new Polygon([vec2(0), vec2(100), vec2(-100, 100)]) }),  // Make the collision a triangle
+])
+```
+
+**What happens here:** The bean has a triangle-shaped collider instead of a box. Super useful if your sprite is a weird shape!
+
 
 <!-- 
 * Links you used today (websites, videos, etc)
