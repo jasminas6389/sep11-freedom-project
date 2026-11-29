@@ -508,8 +508,6 @@ purpleBean.onClick(() => {
 
 Without readd(), if you removed and re-added the beans, you would trigger "add" or "destroy" events, which might interfere with game logic. readd() lets you just change the order without extra side effects, like event handling.
 
-### 11/12/25:
-
 `destroyAll(tag)`
 
 Why it's needed: To remove all objects with a specific tag from the scene. This is useful for quickly cleaning up a group of objects, like removing all enemies or bombs after an explosion or clearing all projectiles after a round ends.
