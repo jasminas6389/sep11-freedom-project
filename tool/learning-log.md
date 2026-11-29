@@ -353,6 +353,58 @@ What Happens:
 
 If you move the object around, the position (100, 100) for box1 means its center will be at that point, while for box2, the top-right corner will be at (200, 100).
 
+#### `onCollide()`
+`onCollide()` is an event listener that runs a callback function when an object of a certain tag collides with another object of a different tag. The function is triggered when two objects come into contact, and you can specify what should happen when the collision occurs.
+
+
+``` js
+onCollide(tag1, tag2, callback)
+```
+
+- tag1: The first tag (or group) of the object that will trigger the collision detection. You can use a string to identify the object or group (e.g., "player", "enemy").
+
+- tag2: The second tag (or group) of the object you want to check collisions with.
+
+- callback: A function that runs when the two objects collide.
+
+Example:
+``` js
+// Create the player object
+let player = add([
+  rect(40, 40),       // 40x40px rectangle
+  pos(100, 100),      // Position (100, 100)
+  color(0, 255, 0),   // Green color
+  area(),             // Enable collision detection
+  "player",           // Tag the object as "player"
+]);
+
+// Create the enemy object
+let enemy = add([
+  rect(40, 40),       // 40x40px rectangle
+  pos(200, 100),      // Position (200, 100)
+  color(255, 0, 0),   // Red color
+  area(),             // Enable collision detection
+  "enemy",            // Tag the object as "enemy"
+]);
+
+// Detect collision between player and enemy
+onCollide("player", "enemy", () {
+  // Actions that happen when the player collides with the enemy
+  player.color = rgb(255, 255, 0); // Change player color to yellow
+  destroy(enemy);                   // Destroy the enemy on collision
+});
+```
+
+**What Happens:**
+
+- Both the player and enemy objects have `area()` for collision detection.
+
+- The player is tagged as "player", and the enemy is tagged as "enemy".
+
+- When the player collides with the enemy, the `onCollide()` function is triggered.
+
+- Inside the callback:  The player's color changes to yellow and the enemy is destroyed.
+
 
 
 <!-- 
