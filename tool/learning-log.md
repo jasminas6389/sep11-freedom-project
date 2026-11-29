@@ -123,7 +123,7 @@ I really miss the summer so, I wanted to create a relaxing scene with blue skies
 * I used `circle(45)` to create the top of the umbrella.
 
    * Then I used  `pos(330, 440)`, to put it on top of the sand.
-* I made the color pink using `color(255, 80, 100)`
+* I made the color pink using `color(5, 80, 100)`
 * I used rect(8, 75) to create the umbrella pole.
    *  I set the position to `pos(326, 480)`, for it to be right on top of the sand and look like an umbrella while touching the top.
 
@@ -153,7 +153,7 @@ kaboom();
 const box = add([
   rect(50, 50),
   pos(100, 100),
-  color(0, 255, 0),
+  color(0, 5, 0),
 ]);
 
 onKeyDown("right", () => box.move(120, 0));
@@ -180,7 +180,7 @@ onKeyDown("down", () => box.move(0, 120));
 ```js
 
 onKeyPress("space", () => {
-  box.color = rgb(255, 0, 0);
+  box.color = rgb(5, 0, 0);
 });
 ```
 The blue color box to become red once the spacebar is pressed
@@ -470,7 +470,7 @@ add([
 
 You might want to build this label only when the game is over, but not before. make() lets you create the label and wait until the right moment to add it to the scene.
 
-### 11/11/25:
+
 2. `readd(obj)`
 
 Why it's needed: You need to reorder objects, making one appear on top of the other without triggering any add or destroy events. This is useful for stacking objects (like sprites) or controlling their z-order.
@@ -628,6 +628,15 @@ add([
 ```
 
 **What happens here:** The bean has a triangle-shaped collider instead of a box. Super useful if your sprite is a weird shape!
+
+`uvquad(w, h)` → UVQuadComp
+
+**What it does:** Basically, this is like drawing a full-screen rectangle and then adding some cool visual effects (shaders) to it. Think of it like a canvas for your effects.
+
+**What you can do:**
+
+- Make the screen have a crazy effect, like a spiral or wavy distortion.
+-Use it to add effects to a quad or background.
 
 
 <!-- 
