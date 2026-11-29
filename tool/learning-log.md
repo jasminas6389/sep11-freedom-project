@@ -293,6 +293,67 @@ let player = add([
 
 With `body()`, the object will now fall due to gravity. If you want to make it jump, you can use methods like `jump()` and isGrounded().
 
+### 11/28/26
+**What is anchor in Kaboom.js?**
+
+The anchor property in Kaboom.js defines how an object is positioned relative to its own size. By default, objects are anchored at the top-left corner, but you can change the anchor to place the object in a different part of its bounding box.
+
+Think of the anchor as a pivot point. The anchor tells Kaboom where to "start" from when positioning an object.
+
+Key Uses:
+
+- Control where an object’s position is calculated from.
+
+- Change how objects rotate or scale in relation to their position.
+
+- Make objects align with each other in a specific way (ex: centering them on a point).
+
+The anchor can be set to any of the following values:
+
+`anchor("left")`: Anchor the object to its left edge.
+
+`anchor("center")`: Anchor the object to its center.
+
+`anchor("right")`: Anchor the object to its right edge.
+
+`anchor("top")`: Anchor the object to its top edge.
+
+`anchor("bottom")`: Anchor the object to its bottom edge.
+
+`anchor("topleft")` (default): Anchor the object to its top-left corner.
+
+`anchor("topright")`: Anchor the object to its top-right corner.
+
+`anchor("bottomleft")`: Anchor the object to its bottom-left corner.
+
+`anchor("bottomright")`: Anchor the object to its bottom-right corner.
+
+Example: 
+How the Anchor works
+``` js
+let box1 = add([
+  rect(40, 40),    // A 40x40px rectangle
+  pos(100, 100),   // Starting position at (100, 100)
+  color(0, 0, 255),// Blue color
+  anchor("center") // Anchoring the box to its center
+]);
+
+let box2 = add([
+  rect(40, 40),    // A 40x40px rectangle
+  pos(200, 100),   // Starting position at (200, 100)
+  color(255, 0, 0),// Red color
+  anchor("topright") // Anchoring the box to its top-right corner
+]);
+```
+What Happens:
+
+- box1 is anchored at its center, meaning the position (100, 100) is at the center of the box.
+
+- box2 is anchored at its top-right corner, so its position (200, 100) is the top-right corner of the box.
+
+If you move the object around, the position (100, 100) for box1 means its center will be at that point, while for box2, the top-right corner will be at (200, 100).
+
+
 
 <!-- 
 * Links you used today (websites, videos, etc)
