@@ -877,6 +877,56 @@ add([
 **What happens here:** The bullet is destroyed as soon as it goes off the screen, so it doesn’t stay around forever.
 
 
+ `follow(obj: GameObj | null, offset?: Vec2) => FollowComp`
+
+#### **What It Does:**
+This function makes one object follow another in your game. So like, if you want a camera to follow the player’s character, you’d use this. You can also set an **offset** if you want the follower object to be a little bit to the side or above the target.
+
+#### **Parameters:**
+
+- **`obj: GameObj | null`**:
+  - This is the thing your object will follow (like another character or object). If you pass `null`, it means the object won’t follow anyone anymore.
+
+- **`offset?: Vec2`** (optional):
+  - This is like a "shift" in position. If you want the camera to follow the player but be higher or to the side, you can set this offset.
+
+#### **How to Use It:**
+
+```javascript
+// Let's say we have a player and a camera:
+
+const player = new GameObj(); // The player character
+const camera = new GameObj(); // The camera
+
+// Camera follows the player, 50 units above:
+camera.follow(player, { x: 0, y: -50 });
+```
+
+
+`timer()` => TimerComp
+
+#### What It Does:
+The `timer()` function lets you control timed events for your game objects. You can make things happen after a delay, or repeat actions at set intervals. It also allows you to animate objects and smoothly change their properties over time.
+
+#### Here's what it lets you do:
+- **`wait()`**:
+  Make something happen after waiting for a certain amount of time (e.g., after 2 seconds).
+- **`loop()`**:
+  Perform an action repeatedly at a set interval (e.g., every 0.5 seconds).
+- **`tween()`**:
+  Smoothly move or change an object's properties (e.g., moving a character or fading something in or out).
+
+**EXAMPLE**:
+``` js
+  // Wait 2 seconds before doing something
+obj.wait(2, () => console.log("2 seconds passed!"));
+
+// Repeat every 0.5 seconds
+obj.loop(0.5, () => console.log("This happens every 0.5 seconds"));
+```
+
+
+
 <!-- 
 * Links you used today (websites, videos, etc)
 * Things you tried, progress you made, etc
