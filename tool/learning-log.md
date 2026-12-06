@@ -720,6 +720,55 @@ add([
 **What happens here:** The bean has a triangle-shaped collider instead of a box. It is super duper useful if the sprite is a weird looking shape.
 
 
+`anchor(o)` → AnchorComp
+
+**What it does:** This sets the anchor point of the object. This is like saying, “Where do I want my object to rotate from?” It’s the point in the object where everything happens (rotation, scaling, etc.).
+
+**What you can do:**
+
+- Make the object rotate from its center instead of the top-left corner.
+- Position things like text or UI elements in the center of the screen.
+
+Example 1: Rotating From Center
+```
+add([
+    rect(40, 10),  // Create a rectangle (40x10)
+    rotate(45),  // Rotate by 45 degrees
+    anchor("center"),  // Rotate it from its center
+])
+```
+**What happens here:** The rectangle rotates from the center. If you didn’t set the anchor to "center", it would rotate from the top-left corner.
+
+Example 2: Center UI Text
+```
+add([
+    text("Score: 0"),
+    pos(width() / 2, height() / 2),  // Center the text in the middle of the screen
+    anchor("center"),  // Anchor the text to the center of the screen
+])
+```
+**What happens here:** The score text is centered in the middle of the screen, no matter the screen size.
+
+`z(n)` → ZComp
+
+**What it does:** This controls the layering of objects. Objects with a higher z value get drawn on top of objects with a lower z value. It’s like stacking cards — the higher you go, the closer to the top of the stack!
+
+**What you can do:**
+
+- Make sure UI elements (like score) are always on top.
+- Control the order of things being drawn, like a background, then enemies, then player, etc.
+
+Example: Cloud Above Everything
+``` js
+add([
+    sprite("cloud"),
+    z(100),  // Make sure the cloud is on top of other things
+])
+```
+
+**What happens here:** The cloud is drawn above everything else that has a lower z value. So it’ll always appear on top!
+
+
 <!-- 
 * Links you used today (websites, videos, etc)
 * Things you tried, progress you made, etc
