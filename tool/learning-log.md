@@ -768,6 +768,94 @@ add([
 
 **What happens here:** The cloud is drawn above everything else that has a lower z value. So it’ll always appear on top!
 
+`outline(width?, color?)` → OutlineComp
+
+**What it does:** This adds a border (outline) around an object to make it stand out. You can set the outline to any color or size you want!
+
+**What you can do:**
+
+- Make objects pop out more visually.
+- Create glowing or neon effects by using bright colors.
+
+Example: Text with Outline
+``` js
+add([
+    text("hello"),
+    outline(4, rgb(0, 0, 0)),  // Black outline with a width of 4px
+])
+```
+
+**What happens here:**  The text “hello” has a black outline around it, making it easier to see.
+
+`body(options?)` → BodyComp
+
+**What it does:** This adds physics to your object, like gravity, jumping, and collisions. It makes the object fall, jump, and interact with other objects physically.
+
+**What you can do:**
+- Add jumping to your player.
+- Make objects affected by gravity (fall to the ground).
+
+Example: Player Jumping
+``` js
+const bean = add([
+    sprite("bean"),
+    pos(),  // Position the player
+    area(),  // Enable collision detection
+    body(),  // Add gravity and physics
+])
+
+onKeyPress("space", () => {
+    if (bean.isGrounded()) {  // Check if bean is on the ground
+        bean.jump()  // Make the player jump
+    }
+})
+```
+**What happens here:** The bean can jump when you press the space bar, but only if it’s standing on the ground!
+
+
+
+`doubleJump(numJumps?)` → DoubleJumpComp
+
+**What it does:** This lets your player double jump — jump once in the air and then again before hitting the ground.
+
+**What you can do:**
+
+- Make the player’s jump mechanic more fun and dynamic.
+- Control the number of mid-air jumps.
+
+Example: Double Jump
+``` js
+add([
+    sprite("bean"),
+    pos(),
+    area(),
+    body(),
+    doubleJump(2),  // Allow the player to jump twice
+])
+```
+
+**What happens here:**  The bean can jump twice in mid-air before it has to touch the ground.
+
+`move(direction, speed)` → EmptyComp
+
+**What it does:** Makes an object move constantly in a given direction at a certain speed. This is perfect for things like bullets, enemies, or any object that needs to move automatically.
+
+**What you can do:**
+- Make bullets fly straight at an enemy.
+- Make an enemy move toward the player.
+
+Example: Bullet Firing at Enemy
+``` js
+add([
+    sprite("bullet"),
+    pos(player.pos),  // Start the bullet at the player's position
+    move(player.pos.angle(enemy.pos), 1200),  // Move towards the enemy at speed 1200
+    offscreen({ destroy: true }),  // Destroy the bullet when it leaves the screen
+])
+```
+
+**What happens here:** A bullet is fired from the player and moves towards the enemy at speed 1200. It disappears when it goes off-screen.
+
 
 <!-- 
 * Links you used today (websites, videos, etc)
