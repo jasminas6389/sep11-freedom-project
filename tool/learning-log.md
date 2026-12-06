@@ -857,6 +857,26 @@ add([
 **What happens here:** A bullet is fired from the player and moves towards the enemy at speed 1200. It disappears when it goes off-screen.
 
 
+`offscreen(options?)` → OffScreenComp
+
+**What it does:** Defines what happens when an object goes off the screen. You can have it destroyed, reset, or do something else.
+
+**What you can do:**
+
+- Automatically remove bullets or objects once they leave the screen.
+- Keep the game from being cluttered with off-screen objects.
+
+Example: Destroy Bullet Off-Screen
+``` js
+add([
+    sprite("bullet"),
+    offscreen({ destroy: true }),  // Destroy the bullet once it leaves the screen
+])
+```
+
+**What happens here:** The bullet is destroyed as soon as it goes off the screen, so it doesn’t stay around forever.
+
+
 <!-- 
 * Links you used today (websites, videos, etc)
 * Things you tried, progress you made, etc
