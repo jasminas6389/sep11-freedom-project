@@ -927,6 +927,42 @@ obj.loop(0.5, () => console.log("This happens every 0.5 seconds"));
 
 ### 12/7/26
 
+ `stay(scenesToStay?: string[])` => StayComp
+
+#### What It Does:
+The `stay()` function ensures that an object doesn’t get destroyed when switching scenes. Normally, when you change a scene (e.g., going from the main menu to gameplay), everything gets wiped out. But if you want certain objects (like explosions or UI elements) to persist, you use `stay()`.
+
+You can also specify which scenes the object should remain in. If you don’t provide any scenes, it will stay through all scenes.
+
+**EXAMPLE**:
+``` js
+add([sprite("explosion"), stay()]);
+```
+
+ `health(hp: number, maxHP?: number)` => HealthComp
+
+#### What It Does:
+The `health()` function lets you add health to your objects (like a player). You can set the starting health and the maximum health, and then the health can decrease or increase when interacting with other objects. If the health reaches 0, you can trigger a death event (e.g., ending the game).
+
+### Here's what it does:
+- **`hurt()`**:
+  Decreases health (e.g., when an enemy hits the player).
+- **`heal()`**:
+  Increases health (e.g., when the player picks up a health pack).
+- **`on()`**:
+  Allows you to listen for events like getting hurt or dying to trigger other actions (e.g., playing a sound or switching scenes).
+
+**EXAMPLE**:
+``` js
+const player = add([health(3)]);
+
+// Hurt the player by 1 health
+player.hurt(1);
+
+// Heal the player by 1 health
+player.heal(1);
+```
+
 
 
 
