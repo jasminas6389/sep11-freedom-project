@@ -1,7 +1,12 @@
 # Entry 2
-##### X/X/XX
+##### 12/12/26
 
-Text
+## Text
+
+## Engineering Design Process
+
+## Skills
+
 
 [Previous](entry01.md) | [Next](entry03.md)
 
