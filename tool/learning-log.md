@@ -1033,6 +1033,45 @@ If you add this to an object, it'll gradually become visible over the time you s
 fadeIn(2);  // Fades in over 2 seconds
 ```
 
+`mask(maskType?: Mask)` => MaskComp
+
+**What it does:**
+This is like putting a mask on your object to hide parts of it. You can make it show only within certain shapes, like a circle or rectangle.
+
+**How it works:**
+When you apply a mask, only the area inside the mask is visible. If you use a circular mask, the object looks like it’s inside a circle, and the rest is hidden.
+
+**Example:**
+``` js
+mask();  // Applies a basic shape mask (probably rectangle or circle)
+
+```
+
+`tile(opt: TileCompOpt)` => TileComp
+
+**What it does:**
+This is for tile-based games. It lets you add individual tiles (like grass, water, etc.) to the game. It’s perfect for building levels in a grid format.
+
+**How it works:**
+Each tile is like a small piece of a bigger map. You place tiles based on their position and size. It helps you create game maps with repeated elements, like a forest or dungeon.
+
+**Example:**
+``` js
+tile({ sprite: "grass", pos: vec2(0, 0), width: 32, height: 32 });
+```
+
+`agent(opt?: AgentCompOpt)`
+
+**What it does:**
+An agent is like a little AI that can move around your game world. It can navigate through tile maps, find paths, and avoid obstacles. It’s perfect for enemies or NPCs that need to walk around by themselves.
+
+**How it works:**
+You give it the ability to move, and it will use pathfinding to figure out how to get around. You can also set its speed and make it smart enough to avoid things in the way.
+
+**Example:**
+``` js
+agent({ speed: 100, pathfinding: true });  // Adds an agent that moves and avoids obstacles
+```
 
 
 <!-- 
