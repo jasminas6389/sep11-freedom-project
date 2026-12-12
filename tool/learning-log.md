@@ -1002,7 +1002,36 @@ state("idle", ["idle", "attack", "move"], {
 });
 ```
 
+**`state()`**
 
+**What it does:**
+This function is like setting up rules for how your object changes behavior. You can have it in different states like "`idle`", "`attack`", or "`move`". It also lets you define what happens when you switch from one state to another.
+
+**How it works:**
+You tell it what states the object can be in, and what happens when it switches between them. Like if a character is `idle`, you can make it go to `attack`, and then after that, it can go to `move`.
+
+**Example:**
+``` js
+state("idle", ["idle", "attack", "move"], {
+    "idle": "attack",  // Idle goes to attack
+    "attack": "move",  // Attack goes to move
+    "move": "idle",    // Move goes back to idle
+});
+```
+
+
+`fadeIn(time: number)` => Comp
+
+**What it does:**
+It makes your object `fade` in from invisible to visible over a certain time (in seconds). Super useful for smooth effects when something first appears in the game.
+
+**How it works:**
+If you add this to an object, it'll gradually become visible over the time you set. For example, if you set it to 2 seconds, the object will slowly fade into view.
+
+**Example**:
+``` js
+fadeIn(2);  // Fades in over 2 seconds
+```
 
 
 
