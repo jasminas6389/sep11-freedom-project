@@ -1074,6 +1074,51 @@ agent({ speed: 100, pathfinding: true });  // Adds an agent that moves and avoid
 ```
 
 
+`on(event: string, tag: Tag, action: (obj: GameObj, args: ...) => void) => EventController`
+
+**What it does:**
+This function registers a custom event that triggers for any game object with a specific tag when that event happens. For example, you could make a bomb explode when it hits the ground.
+
+**How it works:**
+You define the event (like "ground"), pick a tag (like "bomb"), and create a callback that gets triggered when the event occurs for the tagged object. The callback lets you control what happens when the event triggers.
+
+Example:
+```js
+on("ground", "bomb", (bomb) => {
+    destroy(bomb); // Destroy the bomb when it hits the ground
+    addKaboom(bomb.pos); // Create an explosion at the bomb's position
+});
+```
+
+In this case, whenever a bomb hits the ground, it’s destroyed, and an explosion is triggered where the bomb was.
+
+
+`on(event: string, action: (message, posX, posY) => void) => EventController`
+
+-------------------------------------------------------------------------------------------------------------------------------------
+
+**What it does:**
+This sets up a custom event that can display a message at a specific position. It’s great for things like showing text or dialogues in your game.
+
+**How it works:**
+You create an event (e.g., “talk”) and pass in a message with coordinates. When the event is triggered, the message will be displayed at those coordinates.
+
+Example:
+```js
+on("talk", (message, posX, posY) => {
+    add([text(message), pos(posX, posY - 100)]); // Display the message above the NPC
+});
+
+onKeyPress("space", () => {
+    npc.trigger("talk", "Hello World!", npc.pos.x, npc.pos.y); // Trigger "talk" when space is pressed
+});
+```
+
+When you press the spacebar, the NPC will say "Hello World!" at its position.
+
+
+
+
 <!-- 
 * Links you used today (websites, videos, etc)
 * Things you tried, progress you made, etc
