@@ -963,6 +963,46 @@ player.hurt(1);
 player.heal(1);
 ```
 
+### 12/12/26
+
+`lifespan(time: number, options?: LifespanCompOpt)` => EmptyComp
+
+#### What It Does:
+The `lifespan()` function makes a game object disappear after a set amount of time. You can also add cool effects like fading before it vanishes.
+
+- **`time`**:
+  How long the object stays around before it’s destroyed.
+- **`options`**:
+  Extra options for effects, like making the object fade out before it disappears.
+
+**EXAMPLE**:
+
+``` js
+  // Create an explosion that lasts 1 second and fades away in the last 0.5 seconds
+add([
+  sprite("explosion", { anim: "burst" }),  // Explosion animation
+  lifespan(1, { fade: 0.5 })               // Destroy after 1 second, fade out in last 0.5 seconds
+]);
+```
+
+**`state()`**
+
+**What it does:**
+This function is like setting up rules for how your object changes behavior. You can have it in different states like "`idle`", "`attack`", or "`move`". It also lets you define what happens when you switch from one state to another.
+
+**How it works:**
+You tell it what states the object can be in, and what happens when it switches between them. Like if a character is `idle`, you can make it go to `attack`, and then after that, it can go to `move`.
+
+**Example:**
+``` js
+state("idle", ["idle", "attack", "move"], {
+    "idle": "attack",  // Idle goes to attack
+    "attack": "move",  // Attack goes to move
+    "move": "idle",    // Move goes back to idle
+});
+```
+
+
 
 
 
