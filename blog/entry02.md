@@ -26,6 +26,9 @@ I have been learning more about my freedom project tool. I'm learning functions 
 * `tile()` helps create levels using repeated tiles, like grass or water
 * `agent()` allows characters to navigate around obstacles using pathfinding.
 
+
+## Things I practiced making
+
 ### One example I practiced was using `health()`
 ```js
 const player = add([health(3)]);
@@ -33,6 +36,21 @@ player.hurt(1)
 player.heal(1)
 ```
 This helped me understand how I can give my player health and change it during the game. I also researched `timer()`, because I want to understand how to make events happen after a certain amount of time or repeat automatically. Another function that i found interesting was `follow()`, it could help me make the camera follow the player as they move through the game. 
+
+### Another example I practiced was making objects move using keyboard controls. 
+```js
+onKeyDown("right", () => box.move(120, 0));
+onKeyDown("left", () => box.move(-120, 0));
+onKeyDown("up", () => box.move(0, -120));
+onKeyDown("down", () => box.move(0, 120));
+```
+This code allows me to move a square in different directions using the arrow keys. I also experimented with `onKeyPress()` to change an object's color when I pressed the space bar and replaced a square with a green rectangle when I pressed **"S"**. 
+
+#### Collision and area
+Another thing I practiced was collision detection. I learned how `area()` and `onCollide()` work together. I created two boxes, one blue and one red, and made it so that when the blue box touched the red box, the red box disappeared. I can use this in my game to make it so when the character bumps into an obstacle the color of the obstacle will change red, and reset the character. 
+
+
+
 
 ## Engineering Design Process
 
