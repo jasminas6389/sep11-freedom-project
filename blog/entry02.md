@@ -7,24 +7,27 @@ I have been learning more about my freedom project tool. I'm learning functions 
 
 ## Some of the functions I learned
 
-* `make()` creates an object without immediately adding it to the game. I learned that this is useful if I want to add a menu in the beginning or like labels.
-* `readd()` changes the order of objects so one appears in front of another without destroying and recreating them.
-* `destroyAll(tag)` removes every object that has a specific tag. This could help me remove multiple obstacles at once.
-* `area(options)` allows me to customize an object's collision area. For example, I learned how `area({ scale: 0.6 }) makes the collision area smaller than the actual object.
-* `z()` controls the layering of objects. I can use this to make sure backgrounds appear behind characters and important objects appear in front.
-* `outline()` adds an outline around an object, which can help certain objects or text stand out.
-* `doubleJump()` allows a character to jump more than once before landing.
-* `offscreen()` controls what happens when an object leaves the screen such as automatically destroying it.
-* `follow()` makes one object follow another. This could be useful if I want the screen to follow the player.
-* `timer()` allows me to create timed events using functions like `wait()`,`loop()`, and `tween()`
-* `stay()` allows certain objects to remain when switching between different scenes.
-* `health()` gives characters health points and allows them to lose or regain health.
-* `lifespan()` makes objects disappear after a certain amount of time.
-* `state()` allows objects to have different states, like idle, attacking, or moving.
-* `fadeIn()` makes objects gradually appear instead of showing up immediately.
-* `mask()` controls which parts of an object are visible.
-* `tile()` helps create levels using repeated tiles, like grass or water
-* `agent()` allows characters to navigate around obstacles using pathfinding.
+|Code |Output|
+| --- | --- |
+| make()  | Creates an object without immediately adding it to the game. I learned that this is useful if I want to add a menu in the beginning or like labels |
+| readd()  |Changes the order of objects so one appears in front of another without destroying and recreating them. |
+| destroyAll(tag)  | Removes every object that has a specific tag. This could help me remove multiple obstacles at once.|
+|  area(options) |Allows me to customize an object's collision area. For example, I learned how `area({ scale: 0.6 }) makes the collision area smaller than the actual object. |
+| z()  | Controls the layering of objects. I can use this to make sure backgrounds appear behind characters and important objects appear in front.|
+| outline()  |Adds an outline around an object, which can help certain objects or text stand out. |
+| doubleJump()  |Allows a character to jump more than once before landing. |
+| offscreen()  | Controls what happens when an object leaves the screen such as automatically destroying it.|
+| follow()  |Makes one object follow another. This could be useful if I want the screen to follow the player. |
+| timer()  |Allows me to create timed events using functions like `wait()`,`loop()`, and `tween()` |
+| stay()  | Allows certain objects to remain when switching between different scenes. |
+| health()  |Gives characters health points and allows them to lose or regain health. |
+| lifespan()  | Makes objects disappear after a certain amount of time.|
+| state()  | Allows objects to have different states, like idle, attacking, or moving.|
+| fadeIn()  | Makes objects gradually appear instead of showing up immediately. |
+|  mask() | Controls which parts of an object are visible. |
+| tile()  | Helps create levels using repeated tiles, like grass or water|
+| agent()  |Allows characters to navigate around obstacles using pathfinding |
+
 
 
 ## Things I practiced making
