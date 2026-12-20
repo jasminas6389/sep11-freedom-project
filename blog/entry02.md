@@ -65,9 +65,9 @@ Right now, we still haven't fully started making our project. We are still learn
 
 * **Research** : I practiced researching by looking up functions I had not used before. For example, I wanted to figure out how to make the camera follow the player, so I researched the `follow()` function. I also looked into the `timer()` to learn how to make events happen after a certain amount of time. This helped me find new functions that I can use when building my game.
 
-* **Creativity** : I used my creativity by thinking of different features I could add to my game. For example, I experimented with changing an object's color when I pressed the space bar and replacing a square with a green rectangle when I pressed "S." I also explored functions like doubleJump() and fadeIn() to come up with more ways to make my game interesting. This helped me think beyond basic player movement.
+* **Creativity** : I used my creativity by thinking of different features I could add to my game. For example, I experimented with changing an object's color when I pressed the space bar and replacing a square with a green rectangle when I pressed "S." I also explored functions like doubleJump() and fadeIn() to come up with more ways to make my game interesting and fun for the character. This helped me think beyond basic player movement and make them jump around.
 
-* **Critical Thinking**: I used my critical thinking by figuring out which functions would work best together. For example, I thought about how I could use `health()` to give my player three lives and allow the player to lose or regain health. I also considered how `area()` and `onCollide()` could work together to make obstacles interact with the player. This helped me plan how to use different coding concepts to build my final game.
+* **Critical Thinking**: I used my critical thinking by figuring out which functions would work best together. For example, I thought about how I could use `health()` to give my player three lives and allow the player to lose or regain health. I also thought about how `area()` and `onCollide()` could work together to make obstacles interact with the player. This helped me plan how to use different coding concepts to build my final game.
 
 
 [Previous](entry01.md) | [Next](entry03.md)
