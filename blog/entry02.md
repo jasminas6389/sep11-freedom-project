@@ -51,7 +51,7 @@ onKeyDown("down", () => box.move(0, 120));
 ```
 This code allows me to move a square in different directions using the arrow keys. I also experimented with `onKeyPress()` to change an object's color when I pressed the space bar and replaced a square with a green rectangle when I pressed **"S"**. 
 
-#### Collision and area
+#### Collision and Area
 Another thing I practiced was collision detection. I learned how `area()` and `onCollide()` work together. I created two boxes, one blue and one red, and made it so that when the blue box touched the red box, the red box disappeared. I can use this in my game to make it so when the character bumps into an obstacle the color of the obstacle will change red, and reset the character. 
 
 ## Goal for winter break
